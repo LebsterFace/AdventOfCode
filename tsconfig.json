@@ -1,6 +1,6 @@
 {
 	"compilerOptions": {
-		"target": "ES2023",
+		"target": "ES2024",
 		"module": "ESNext",
 		"strict": true,
 		"alwaysStrict": true,
@@ -10,7 +10,8 @@
 		"allowSyntheticDefaultImports": true,
 		"skipLibCheck": true,
 		"inlineSourceMap": true,
-		"noImplicitAny": true
+		"noImplicitAny": true,
+		"types": ["node"]
 	},
 	"include": [
 		"**/*.ts"
