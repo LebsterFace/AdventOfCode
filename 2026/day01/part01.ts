@@ -1,10 +1,5 @@
-import { input, int } from "../../utils.js";
+import { input, int, counts } from "../../utils.js";
 
-const ids = input().split("\n").map(int);
-const counts: Record<number, number> = {};
-for (const id of ids) {
-	counts[id] = (counts[id] ?? 0) + 1;
-}
-
-const [a, b, c] = Object.entries(counts).sort(([, a], [, b]) => b - a).map(([k, v]) => int(k));
+const ids: number[] = input().split("\n").map(int);
+const [a, b, c] = [...counts(ids).entries()].sort(([, a], [, b]) => b - a).map(([k, v]) => k);
 console.log(a * b * c);

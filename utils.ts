@@ -1,4 +1,4 @@
-import { readFileSync } from "fs";
+import { readFileSync } from "node:fs";
 
 export const input = (filename = "./input.txt") => readFileSync(filename, "utf-8").trim().replaceAll("\r", "");
 
@@ -46,6 +46,16 @@ export const int = (str: string) => parseInt(str.trim(), 10);
 type CompareFn<T> = Parameters<Array<T>["sort"]>[0];
 export const ascending: CompareFn<number> = (a, b) => b - a;
 export const descending: CompareFn<number> = (a, b) => a - b;
+
+export const counts = <T>(array: T[]): Map<T, number> => {
+	let results = new Map<T, number>();
+	for (const element of array) {
+		const value = results.get(element) ?? 0;
+		results.set(element, value + 1);
+	}
+
+	return results;
+};
 
 export const count = <T>(array: T[], value: T): number => {
 	let result = 0;
